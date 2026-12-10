@@ -230,7 +230,7 @@
   <!-- ===================================================================== -->
   <!-- SPLIT ROYAL CRIMSON-MAROON OPENING DOORS                              -->
   <!-- ===================================================================== -->
-  <div id="opening-gate" onclick="openInvitationDoors()" class="fixed inset-0 z-50 cursor-pointer select-none">
+  <div id="opening-gate" class="fixed inset-0 z-50 cursor-pointer select-none">
     <!-- Left Crimson-Maroon Silk Door -->
     <div class="gate-door gate-door-left temple-maroon-bg overflow-hidden">
       <div class="absolute inset-3 sm:inset-5 border border-goldBright/35 rounded-l-2xl pointer-events-none"></div>
@@ -265,12 +265,10 @@
 
     <!-- Center Door Overlay: Toranam, Bells, Language Switcher, Crest & CTA -->
     <div id="gate-center-overlay" class="fixed inset-0 z-[70] flex flex-col items-center justify-between px-4 py-5 sm:py-8 transition-all duration-700">
-      <!-- Top Mango-Leaf & Marigold Toranam + Swaying Temple Bells -->
+      <!-- Top Mango-Leaf & Marigold Toranam + Cover Language Switcher -->
       <div class="w-full max-w-xl flex flex-col items-center">
         <svg class="w-full h-14 sm:h-16 drop-shadow-md pointer-events-none" viewBox="0 0 420 64" fill="none">
-          <!-- Gold Garland Cord -->
           <path d="M10 8 Q110 26 210 10 Q310 26 410 8" stroke="#E8C478" stroke-width="2" fill="none" />
-          <!-- Mango Leaves -->
           <path d="M45 14 C39 28 41 40 45 48 C49 40 51 28 45 14 Z" fill="#1E6B43" stroke="#E8C478" stroke-width="0.9" />
           <path d="M85 18 C79 32 81 44 85 52 C89 44 91 32 85 18 Z" fill="#257D4F" stroke="#E8C478" stroke-width="0.9" />
           <path d="M125 18 C119 32 121 44 125 52 C129 44 131 32 125 18 Z" fill="#1E6B43" stroke="#E8C478" stroke-width="0.9" />
@@ -279,7 +277,6 @@
           <path d="M295 18 C289 32 291 44 295 52 C299 44 301 32 295 18 Z" fill="#1E6B43" stroke="#E8C478" stroke-width="0.9" />
           <path d="M335 18 C329 32 331 44 335 52 C339 44 341 32 335 18 Z" fill="#257D4F" stroke="#E8C478" stroke-width="0.9" />
           <path d="M375 14 C369 28 371 40 375 48 C379 40 381 28 375 14 Z" fill="#1E6B43" stroke="#E8C478" stroke-width="0.9" />
-          <!-- Marigold Blossoms -->
           <circle cx="65" cy="18" r="6" fill="#F59E0B" stroke="#FDE68A" stroke-width="1" />
           <circle cx="105" cy="20" r="6.5" fill="#EA580C" stroke="#FDE68A" stroke-width="1" />
           <circle cx="145" cy="18" r="6" fill="#F59E0B" stroke="#FDE68A" stroke-width="1" />
@@ -291,7 +288,7 @@
 
         <!-- Cover Language Switcher Pill -->
         <div
-          onclick="event.stopPropagation()"
+          id="cover-lang-group"
           class="mt-1 relative inline-grid grid-cols-2 items-center rounded-full bg-templeMaroonDeep/85 border border-goldBright/60 p-1 shadow-lg backdrop-blur-sm"
           role="group"
           aria-label="Choose Invitation Language"
@@ -303,7 +300,6 @@
           <button
             id="cover-btn-en"
             type="button"
-            onclick="event.stopPropagation(); setLanguage('en')"
             class="relative z-10 px-4 py-1 text-xs font-display font-bold tracking-wider text-templeMaroonDeep transition-colors"
           >
             English
@@ -311,7 +307,6 @@
           <button
             id="cover-btn-te"
             type="button"
-            onclick="event.stopPropagation(); setLanguage('te')"
             class="relative z-10 px-4 py-1 text-xs font-telugu font-bold tracking-wide text-goldBright transition-colors"
           >
             తెలుగు
@@ -332,17 +327,17 @@
           </p>
         </div>
 
-        <!-- Sculpted Golden Lotus & Octagonal P & J Medallion with Flanking Bells -->
+        <!-- Sculpted Golden Lotus & P & J Medallion with Flanking Temple Bells -->
         <div class="relative flex items-center justify-center gap-3 sm:gap-6 my-2">
           <!-- Left Swaying Brass Temple Bell -->
           <svg class="w-8 h-14 sm:w-10 sm:h-16 temple-bell-sway text-goldBright drop-shadow" viewBox="0 0 40 68" fill="none">
             <line x1="20" y1="0" x2="20" y2="14" stroke="#E8C478" stroke-width="1.8" />
             <circle cx="20" cy="16" r="3" fill="#E8C478" />
-            <path d="M12 22 C12 17 28 17 28 22 L33 44 H7 L12 22 Z" fill="url(#bellGold)" stroke="#7A4C12" stroke-width="1" />
+            <path d="M12 22 C12 17 28 17 28 22 L33 44 H7 L12 22 Z" fill="url(#bellGoldLeft)" stroke="#7A4C12" stroke-width="1" />
             <ellipse cx="20" cy="45" rx="14" ry="3.5" fill="#F6DFA4" />
             <circle cx="20" cy="51" r="3.2" fill="#E8C478" />
             <defs>
-              <linearGradient id="bellGold" x1="7" y1="18" x2="33" y2="46" gradientUnits="userSpaceOnUse">
+              <linearGradient id="bellGoldLeft" x1="7" y1="18" x2="33" y2="46" gradientUnits="userSpaceOnUse">
                 <stop stop-color="#F6DFA4" />
                 <stop offset="0.5" stop-color="#D49E3B" />
                 <stop offset="1" stop-color="#9E6920" />
@@ -368,11 +363,11 @@
           <svg class="w-8 h-14 sm:w-10 sm:h-16 temple-bell-sway-delay text-goldBright drop-shadow" viewBox="0 0 40 68" fill="none">
             <line x1="20" y1="0" x2="20" y2="14" stroke="#E8C478" stroke-width="1.8" />
             <circle cx="20" cy="16" r="3" fill="#E8C478" />
-            <path d="M12 22 C12 17 28 17 28 22 L33 44 H7 L12 22 Z" fill="url(#bellGold2)" stroke="#7A4C12" stroke-width="1" />
+            <path d="M12 22 C12 17 28 17 28 22 L33 44 H7 L12 22 Z" fill="url(#bellGoldRight)" stroke="#7A4C12" stroke-width="1" />
             <ellipse cx="20" cy="45" rx="14" ry="3.5" fill="#F6DFA4" />
             <circle cx="20" cy="51" r="3.2" fill="#E8C478" />
             <defs>
-              <linearGradient id="bellGold2" x1="7" y1="18" x2="33" y2="46" gradientUnits="userSpaceOnUse">
+              <linearGradient id="bellGoldRight" x1="7" y1="18" x2="33" y2="46" gradientUnits="userSpaceOnUse">
                 <stop stop-color="#F6DFA4" />
                 <stop offset="0.5" stop-color="#D49E3B" />
                 <stop offset="1" stop-color="#9E6920" />
@@ -380,88 +375,140 @@
             </defs>
           </svg>
         </div>
-
-        <!-- Gold-Embossed Tap to Open Invitation Button -->
-        <button
-          type="button"
-          onclick="event.stopPropagation(); openInvitationDoors()"
-          class="btn-sanctuary mt-2 inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#F6DFA4] via-[#E5B85C] to-[#F6DFA4] px-7 py-3.5 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.2em] text-templeMaroonDeep shadow-[0_12px_32px_rgba(0,0,0,0.45)] border border-[#FFF3D1]"
-        >
-          <span data-i18n="coverOpenBtn">Tap to Open Invitation</span>
-          <span>✦</span>
-        </button>
       </div>
 
-      <!-- Bottom Sacred Invocation -->
-      <p data-i18n="coverFooter" class="font-display text-[11px] sm:text-xs font-bold uppercase tracking-[0.24em] text-goldBright/90 text-center">
-        Om Sri Lakshmi Narasimha Swamy Prasanna
-      </p>
+      <!-- Bottom Tap-to-Open Button & Sacred Invocation -->
+      <div class="flex flex-col items-center space-y-3 pb-2">
+        <button
+          id="cover-open-btn"
+          type="button"
+          class="btn-sanctuary group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#F6DFA4] via-[#E5B85C] to-[#F6DFA4] px-7 py-3.5 text-xs sm:text-sm font-display font-bold uppercase tracking-[0.2em] text-templeMaroonDeep shadow-[0_12px_32px_rgba(0,0,0,0.45)] border border-[#FFF5D6]"
+        >
+          <span data-i18n="coverOpenCta">Tap to Open Invitation</span>
+          <span class="transition-transform group-hover:translate-x-1">→</span>
+        </button>
+
+        <p data-i18n="coverSacredSub" class="font-display text-[10px] sm:text-xs tracking-[0.22em] uppercase text-goldBright/85">
+          Om Sri Lakshmi Narasimha Swamy Prasanna
+        </p>
+      </div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- STICKY GLASSMORPHIC TOP BAR (LANGUAGE SWITCHER & MUSIC CONTROL)       -->
+  <!-- STICKY TOP BILINGUAL & MUSIC CONTROL BAR                              -->
   <!-- ===================================================================== -->
-  <header
-    id="sticky-top-bar"
-    class="fixed top-0 inset-x-0 z-40 opacity-0 -translate-y-full pointer-events-none transition-all duration-500 bg-pearlSilk/90 backdrop-blur-md border-b border-goldMid/35 shadow-topBar"
-  >
-    <div class="max-w-4xl mx-auto px-2.5 sm:px-6 h-14 flex items-center justify-between gap-1.5">
-      <!-- Left Monogram & Family Name -->
-      <a href="#hero" class="inline-flex items-center gap-2 shrink-0">
-        <span class="w-8 h-8 rounded-full temple-maroon-bg border border-goldBright/70 flex items-center justify-center font-display text-[11px] font-bold text-goldBright shadow-sm">
-          P&amp;J
-        </span>
-        <span data-i18n="navBrand" class="hidden sm:inline font-display text-xs font-bold uppercase tracking-[0.16em] text-templeMaroon">
+  <header class="fixed top-0 inset-x-0 z-40 bg-pearlSilk/90 backdrop-blur-md border-b border-goldMid/35 shadow-topBar">
+    <div class="max-w-4xl mx-auto px-2.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3">
+      <!-- Left Monogram Crest -->
+      <a href="#hero" class="shrink-0 flex items-center gap-2 group">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full temple-maroon-bg border border-goldBright/75 flex items-center justify-center shadow-sm">
+          <span class="font-display text-xs sm:text-sm font-bold gold-bright-foil">P&amp;J</span>
+        </div>
+        <span class="hidden md:inline font-display text-xs font-bold uppercase tracking-[0.18em] text-templeMaroon">
           Govindu Family
         </span>
       </a>
 
-      <!-- Center Sliding Bilingual Toggle Pill -->
+      <!-- Center English | తెలుగు Switcher Pill -->
       <div
-        class="relative inline-grid grid-cols-2 items-center rounded-full bg-sandalCream border border-goldMid/55 p-0.5 shadow-inner shrink-0"
+        class="relative inline-grid grid-cols-2 items-center rounded-full temple-maroon-bg border border-goldMid/60 p-0.5 sm:p-1 shadow-sm"
         role="group"
-        aria-label="Switch Language"
+        aria-label="Language Switcher"
       >
         <span
-          id="lang-slider"
-          class="lang-pill-slider absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-full temple-maroon-bg shadow"
+          id="nav-lang-slider"
+          class="lang-pill-slider absolute top-0.5 bottom-0.5 left-0.5 sm:top-1 sm:bottom-1 sm:left-1 w-[calc(50%-2px)] sm:w-[calc(50%-4px)] rounded-full bg-gradient-to-r from-[#F6DFA4] to-[#E2B456] shadow"
         ></span>
         <button
-          id="btn-lang-en"
+          id="nav-btn-en"
           type="button"
-          onclick="setLanguage('en')"
-          aria-pressed="true"
-          class="relative z-10 px-3 sm:px-4 py-1 text-[11px] sm:text-xs font-display font-bold tracking-wider text-goldBright transition-colors"
+          class="relative z-10 px-2.5 sm:px-4 py-1 text-[11px] sm:text-xs font-display font-bold tracking-wider text-templeMaroonDeep transition-colors"
         >
           English
         </button>
         <button
-          id="btn-lang-te"
+          id="nav-btn-te"
           type="button"
-          onclick="setLanguage('te')"
-          aria-pressed="false"
-          class="relative z-10 px-3 sm:px-4 py-1 text-[11px] sm:text-xs font-telugu font-bold tracking-wide text-templeMaroon transition-colors"
+          class="relative z-10 px-2.5 sm:px-4 py-1 text-[11px] sm:text-xs font-telugu font-bold tracking-wide text-goldBright transition-colors"
         >
           తెలుగు
         </button>
       </div>
 
-      <!-- Right Music Toggle Pill -->
-      <button
-        type="button"
-        onclick="toggleMusic()"
-        class="btn-sanctuary inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-ivoryCard hover:bg-sandalCream border border-goldMid/55 px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-templeMaroon shadow-sm shrink-0"
-      >
-        <span id="music-eq" class="eq-playing inline-flex items-end gap-[2px] h-3.5 w-3">
-          <span class="w-[2.5px] h-1.5 bg-templeMaroon rounded-full"></span>
-          <span class="w-[2.5px] h-3 bg-goldDeep rounded-full"></span>
-          <span class="w-[2.5px] h-2 bg-templeMaroon rounded-full"></span>
-        </span>
-        <span id="music-label" class="whitespace-nowrap">Music • On</span>
-      </button>
+      <!-- Right Music Toggle Pill & 5-Track Telugu Melody Selector -->
+      <div class="relative shrink-0 flex items-center gap-1">
+        <button
+          id="music-toggle-btn"
+          type="button"
+          class="btn-sanctuary inline-flex items-center gap-1.5 sm:gap-2 rounded-l-full bg-ivoryCard hover:bg-sandalCream border border-goldMid/55 px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-templeMaroon shadow-sm"
+        >
+          <span id="music-eq" class="eq-playing inline-flex items-end gap-[2px] h-3.5 w-3">
+            <span class="w-[2.5px] bg-templeMaroon rounded-full h-1.5"></span>
+            <span class="w-[2.5px] bg-goldMid rounded-full h-3"></span>
+            <span class="w-[2.5px] bg-templeMaroon rounded-full h-2"></span>
+          </span>
+          <span id="music-label" data-i18n="musicOn">Music • On</span>
+        </button>
+        <button
+          id="music-menu-btn"
+          type="button"
+          aria-label="Choose Telugu Wedding Melody"
+          aria-expanded="false"
+          class="btn-sanctuary inline-flex items-center justify-center rounded-r-full bg-ivoryCard hover:bg-sandalCream border border-goldMid/55 px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-bold text-templeMaroon shadow-sm"
+        >
+          ♫ ▾
+        </button>
+
+        <!-- Dropdown Menu for the 5 Native Telugu Melodies -->
+        <div
+          id="music-dropdown"
+          class="hidden absolute right-0 top-full mt-2 w-72 sm:w-80 rounded-2xl bg-ivoryCard/95 backdrop-blur-md border border-goldMid/60 shadow-royalCard p-2 z-50 text-left"
+        >
+          <p class="px-3 py-1.5 font-display text-[10px] font-bold uppercase tracking-[0.2em] text-goldDeep border-b border-silkBorder">
+            Select Telugu Wedding Melody
+          </p>
+          <div id="music-track-list" class="mt-1 space-y-1">
+            <button type="button" data-track="0" class="track-option w-full text-left px-3 py-2 rounded-xl text-xs transition-colors bg-templeMaroon/10 text-templeMaroon font-semibold flex items-start justify-between gap-2">
+              <span>
+                <span class="block">1. Seetha Kalyana Vaibhogame</span>
+                <span class="block text-[10px] text-inkMuted font-normal">సీతా కళ్యాణ వైభోగమే • Flute &amp; Harp</span>
+              </span>
+              <span class="track-check text-templeMaroon font-bold">✓</span>
+            </button>
+            <button type="button" data-track="1" class="track-option w-full text-left px-3 py-2 rounded-xl text-xs transition-colors hover:bg-sandalCream text-inkCharcoal flex items-start justify-between gap-2">
+              <span>
+                <span class="block">2. Vatapi Ganapathim (Hamsadhwani)</span>
+                <span class="block text-[10px] text-inkMuted font-normal">వాతాపి గణపతిం • Auspicious Invocation</span>
+              </span>
+      <!-- Right Music Toggle Pill & Real Song File Loader -->
+      <div class="relative shrink-0 flex items-center gap-1">
+        <button
+          id="music-toggle-btn"
+          type="button"
+          class="btn-sanctuary inline-flex items-center gap-1.5 sm:gap-2 rounded-l-full bg-ivoryCard hover:bg-sandalCream border border-goldMid/55 px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-templeMaroon shadow-sm"
+        >
+          <span id="music-eq" class="eq-playing inline-flex items-end gap-[2px] h-3.5 w-3">
+            <span class="w-[2.5px] bg-templeMaroon rounded-full h-1.5"></span>
+            <span class="w-[2.5px] bg-goldMid rounded-full h-3"></span>
+            <span class="w-[2.5px] bg-templeMaroon rounded-full h-2"></span>
+          </span>
+          <span id="music-label" data-i18n="musicOn">Music • On</span>
+        </button>
+        <label
+          for="song-file-input"
+          title="Load your own MP3/M4A wedding song"
+          class="btn-sanctuary cursor-pointer inline-flex items-center justify-center rounded-r-full bg-ivoryCard hover:bg-sandalCream border border-goldMid/55 px-2.5 py-1.5 text-[11px] sm:text-xs font-bold text-templeMaroon shadow-sm"
+        >
+          ♫ MP3
+        </label>
+        <input id="song-file-input" type="file" accept="audio/*" class="hidden" />
+      </div>
     </div>
   </header>
+
+  <!-- Native HTML5 Audio Player (Plays wedding-song.mp3 when hosted on GitHub Pages) -->
+  <audio id="bg-wedding-audio" src="wedding-song.mp3" loop preload="auto" playsinline></audio>
 
   <!-- ===================================================================== -->
   <!-- MAIN WEDDING INVITATION CONTENT (FLOWING EDITORIAL SCROLL)            -->
@@ -469,10 +516,9 @@
   <main class="relative z-10 pt-14 sm:pt-16 overflow-x-hidden">
 
     <!-- =================================================================== -->
-    <!-- 1. OPEN ARCHED SANCTUARY HERO (NO BOXED CARD)                       -->
+    <!-- 1. OPEN ARCHED SANCTUARY HERO                                       -->
     <!-- =================================================================== -->
     <section id="hero" class="relative pt-8 pb-14 sm:pt-12 sm:pb-20 px-4 sm:px-8 overflow-hidden">
-      <!-- Subtle Full-Width Temple Arch & Pillar Backdrop -->
       <div class="max-w-3xl mx-auto relative">
         <!-- Decorative Top Lotus Arch Hairline -->
         <div class="flex items-center justify-center gap-3 mb-6 opacity-80">
@@ -495,10 +541,8 @@
           <!-- Custom Sri Lakshmi Narasimha Swamy Sacred Emblem -->
           <div class="w-32 h-32 sm:w-36 sm:h-36 mb-6 flex items-center justify-center">
             <svg class="w-full h-full drop-shadow-sm" viewBox="0 0 180 180" fill="none">
-              <!-- Temple Gopuram Arch -->
               <path d="M30 148 V86 C30 50 62 26 90 16 C118 26 150 50 150 86 V148" stroke="#B5812B" stroke-width="2" fill="#FAF4E8" fill-opacity="0.65"/>
               <path d="M38 148 V88 C38 56 66 34 90 25 C114 34 142 56 142 88 V148" stroke="#8E1B33" stroke-width="1" stroke-dasharray="3 3"/>
-              <!-- Kalasham Finial at Top -->
               <circle cx="90" cy="11" r="4" fill="#B5812B"/>
               <path d="M84 18 L90 13 L96 18 Z" fill="#6B1225"/>
 
@@ -542,7 +586,6 @@
               </span>
             </h1>
 
-            <!-- Ornamental Ampersand / Weds Divider -->
             <div class="flex items-center justify-center gap-3 py-1">
               <span class="h-[1px] w-14 sm:w-24 bg-gradient-to-r from-transparent to-goldMid"></span>
               <span data-i18n="wedsConnector" class="font-serif italic text-lg sm:text-2xl font-semibold text-templeMaroon px-1">
@@ -571,8 +614,8 @@
           <!-- Shower Blessings Petal Burst Button -->
           <div class="mt-5">
             <button
+              id="shower-blessings-btn"
               type="button"
-              onclick="triggerPetalBurst()"
               class="btn-sanctuary inline-flex items-center gap-2 rounded-full bg-ivoryCard hover:bg-sandalCream border border-goldMid/55 px-4 py-1.5 text-xs font-semibold text-templeMaroon shadow-sm"
             >
               <span data-i18n="showerBlessingsBtn">Shower Blessings ✨</span>
@@ -586,7 +629,6 @@
     <!-- 2. FULL-BLEED CRIMSON-MAROON SILK PROCLAMATION BAND                 -->
     <!-- =================================================================== -->
     <section class="reveal-section w-full temple-maroon-bg text-pearlSilk border-y-2 border-goldBright/60 shadow-maroonGlow py-12 sm:py-16 px-4 sm:px-8 relative overflow-hidden">
-      <!-- Delicate Inner Horizontal Zari Hairlines -->
       <div class="absolute inset-x-0 top-2 h-[1px] bg-goldBright/25 pointer-events-none"></div>
       <div class="absolute inset-x-0 bottom-2 h-[1px] bg-goldBright/25 pointer-events-none"></div>
 
@@ -605,7 +647,6 @@
           We cordially solicit your esteemed presence and blessings with family and friends on the auspicious occasion of the marriage of our beloved elder son, uniting two families in timeless tradition and joy.
         </p>
 
-        <!-- Auspicious Muhurtham Summary Strip -->
         <div class="mt-6 pt-5 border-t border-goldBright/25">
           <p data-i18n="muhurthamBannerLabel" class="text-[11px] font-display uppercase tracking-[0.24em] text-goldBright/85 mb-1.5">
             Auspicious Sumuhurtham
@@ -618,10 +659,9 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 3. BRASS DEEPAM & OPEN EDITORIAL COUNTDOWN (NO BOXED TILES)         -->
+    <!-- 3. BRASS DEEPAM & OPEN EDITORIAL COUNTDOWN                          -->
     <!-- =================================================================== -->
     <section class="reveal-section py-12 sm:py-16 px-4 sm:px-8 max-w-3xl mx-auto text-center space-y-6">
-      <!-- Dedicated Brass Deepam & Lotus Illustration -->
       <div class="flex flex-col items-center">
         <svg class="w-28 h-24 sm:w-32 sm:h-28 drop-shadow-sm" viewBox="0 0 140 120" fill="none">
           <path d="M70 12 C62 24 62 34 70 40 C78 34 78 24 70 12 Z" fill="#F59E0B"/>
@@ -639,7 +679,6 @@
         </p>
       </div>
 
-      <!-- Open Hairline-Divided Countdown Strip (Clean & Airy) -->
       <div class="grid grid-cols-4 divide-x divide-goldMid/35 border-y border-goldMid/35 py-5 sm:py-7 max-w-xl mx-auto">
         <div class="px-2">
           <span id="cd-days" class="block font-display text-3xl sm:text-5xl font-bold text-templeMaroon">00</span>
@@ -661,7 +700,7 @@
     </section>
 
     <!-- =================================================================== -->
-    <!-- 4. OPEN EDITORIAL UNION LAYOUT: GROOM & BRIDE (NO STACKED BOXES)    -->
+    <!-- 4. OPEN EDITORIAL UNION LAYOUT: GROOM & BRIDE                       -->
     <!-- =================================================================== -->
     <section class="reveal-section py-10 sm:py-14 px-4 sm:px-8 max-w-3xl mx-auto">
       <div class="text-center space-y-1.5 mb-10">
@@ -673,9 +712,7 @@
         </h2>
       </div>
 
-      <!-- Open Corner-Filigree Union Frame -->
       <div class="relative py-6 sm:py-10 px-3 sm:px-8 text-center">
-        <!-- Subtle Corner Gold Brackets (Open Sides — Not a Closed Box) -->
         <span class="absolute top-0 left-2 w-7 h-7 border-t-2 border-l-2 border-goldMid/60 rounded-tl-xl pointer-events-none"></span>
         <span class="absolute top-0 right-2 w-7 h-7 border-t-2 border-r-2 border-goldMid/60 rounded-tr-xl pointer-events-none"></span>
         <span class="absolute bottom-0 left-2 w-7 h-7 border-b-2 border-l-2 border-goldMid/60 rounded-bl-xl pointer-events-none"></span>
@@ -788,7 +825,6 @@
         </h2>
       </div>
 
-      <!-- Unified Two-Panel Ceremonial Diptych (Joined Seamlessly) -->
       <div class="grid grid-cols-1 md:grid-cols-2 rounded-3xl overflow-hidden border border-goldMid/55 shadow-royalCard">
         <!-- Left Panel: Reception -->
         <article class="bg-ivoryCard p-7 sm:p-9 flex flex-col justify-between border-b md:border-b-0 md:border-r border-goldMid/35">
@@ -823,7 +859,7 @@
           <div class="mt-7 pt-4 border-t border-silkBorder">
             <button
               type="button"
-              onclick="downloadICS('reception')"
+              data-ics-event="reception"
               class="btn-sanctuary w-full inline-flex items-center justify-center gap-2 rounded-xl bg-sandalCream hover:bg-[#EBDEC7] border border-goldMid/50 px-4 py-3 text-xs font-display font-bold uppercase tracking-[0.16em] text-templeMaroon"
             >
               <span>🗓️</span>
@@ -865,7 +901,7 @@
           <div class="mt-7 pt-4 border-t border-goldBright/25">
             <button
               type="button"
-              onclick="downloadICS('muhurtham')"
+              data-ics-event="muhurtham"
               class="btn-sanctuary w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#F5DC9B] via-[#E5B85C] to-[#F5DC9B] px-4 py-3 text-xs font-display font-bold uppercase tracking-[0.16em] text-templeMaroonDeep shadow-md"
             >
               <span>🗓️</span>
@@ -947,8 +983,8 @@
           </a>
 
           <button
+            id="share-whatsapp-btn"
             type="button"
-            onclick="shareWhatsApp()"
             class="btn-sanctuary inline-flex items-center justify-center gap-2 rounded-full bg-emeraldAccent hover:bg-[#133B2F] border border-emeraldAccent px-5 py-3.5 text-xs font-display font-bold uppercase tracking-[0.16em] text-white shadow-md"
           >
             <span>💬</span>
@@ -1007,7 +1043,7 @@
   <!-- ===================================================================== -->
   <script>
     // =========================================================================
-    // 1. EXACT PARENTS' NAMES & VILLAGES FROM PRINTED WEDDING CARD
+    // 1. VERIFIED FAMILY NAMES & BILINGUAL TRANSLATION DICTIONARY (EN / TE)
     // =========================================================================
     const FAMILY_NAMES = {
       en: {
@@ -1024,16 +1060,14 @@
       }
     };
 
-    // =========================================================================
-    // 2. BILINGUAL DICTIONARY (ENGLISH & TELUGU)
-    // =========================================================================
     const I18N = {
       en: {
         coverInvocation: "Srirasthu • Shubhamasthu • Avighnamasthu",
         coverFamilyTitle: "Govindu Family Wedding Invitation",
-        coverOpenBtn: "Tap to Open Invitation",
-        coverFooter: "Om Sri Lakshmi Narasimha Swamy Prasanna",
-        navBrand: "Govindu Family",
+        coverOpenCta: "Tap to Open Invitation",
+        coverSacredSub: "Om Sri Lakshmi Narasimha Swamy Prasanna",
+        musicOn: "Music • On",
+        musicOff: "Music • Off",
         deityInvocation: "Om Sri Lakshmi Narasimha Swamy Prasanna",
         auspiciousChant: "Srirasthu • Shubhamasthu • Avighnamasthu",
         groomHonorific: "Chi.",
@@ -1088,18 +1122,17 @@
         hospitalityHeading: "With Best Compliments & Hospitality — Govindu Family",
         footerBlessing: "Om Sri Lakshmi Narasimha Swamy Prasanna",
         footerSignoff: "Awaiting the pleasure of your gracious presence • Govindu Family",
-        musicOn: "Music • On",
-        musicOff: "Music • Off",
-        toastLang: "Language switched to English",
-        toastBlessings: "Showering auspicious petals & blessings ✨"
+        toastLang: "Invitation switched to English",
+        toastCalendar: "Calendar invite (.ics) downloaded!"
       },
       te: {
         coverInvocation: "శ్రీరస్తు • శుభమస్తు • అవిఘ్నమస్తు",
-        coverFamilyTitle: "గోవిందు వారి వివాహ ఆహ్వాన పత్రిక",
-        coverOpenBtn: "ఆహ్వానం తెరవండి",
-        coverFooter: "ఓం శ్రీ లక్ష్మీ నరసింహ స్వామి ప్రసన్న ॥",
-        navBrand: "గోవిందు కుటుంబం",
-        deityInvocation: "ఓం శ్రీ లక్ష్మీ నరసింహ స్వామి ప్రసన్న ॥",
+        coverFamilyTitle: "గోవిందు వారి పెండ్లి పిలుపు",
+        coverOpenCta: "ఆహ్వాన పత్రికను తెరవండి",
+        coverSacredSub: "ఓం శ్రీ లక్ష్మీ నరసింహ స్వామి ప్రసన్న",
+        musicOn: "సంగీతం • ఆన్",
+        musicOff: "సంగీతం • ఆఫ్",
+        deityInvocation: "ఓం శ్రీ లక్ష్మీ నరసింహ స్వామి ప్రసన్న",
         auspiciousChant: "శ్రీరస్తు • శుభమస్తు • అవిఘ్నమస్తు",
         groomHonorific: "చి||",
         groomHeroName: "గోవిందు ప్రశాంత్ రెడ్డి",
@@ -1107,15 +1140,15 @@
         brideHonorific: "చి|| ల|| సౌ||",
         brideHeroName: "కొర్రు జ్యోత్స్న",
         heroDatePill: "డిసెంబర్ 17 & 18, 2026",
-        showerBlessingsBtn: "పూల వర్షం కురిపించండి ✨",
-        proclamationEyebrow: "శ్రీ లక్ష్మీ నరసింహ స్వామి వారి దివ్య కృపాకటాక్షములతో",
-        proclamationHeading: "గోవిందు వారి వివాహ ఆహ్వాన పత్రిక",
+        showerBlessingsBtn: "పుష్పవర్షంతో ఆశీర్వదించండి ✨",
+        proclamationEyebrow: "శ్రీ లక్ష్మీ నరసింహ స్వామి వారి దివ్యాశీస్సులతో",
+        proclamationHeading: "గోవిందు వారి వివాహ ఆహ్వానం",
         proclamationBody:
-          "మా జ్యేష్ఠ పుత్రుడు చి|| గోవిందు ప్రశాంత్ రెడ్డి మరియు చి|| ల|| సౌ|| కొర్రు జ్యోత్స్నల వివాహ శుభకార్యానికి తామెల్లరూ సకుటుంబ సపరివార సమేతంగా విచ్చేసి నూతన వధూవరులను ఆశీర్వదించవలసిందిగా సాదరంగా ఆహ్వానిస్తున్నాము.",
+          "మా జ్యేష్ఠ పుత్రుడు చి|| గోవిందు ప్రశాంత్ రెడ్డి మరియు చి|| ల|| సౌ|| కొర్రు జ్యోత్స్నల వివాహ శుభకార్యానికి తామెల్లరూ సకుటుంబ బంధుమిత్ర సపరివార సమేతంగా విచ్చేసి నూతన వధూవరులను ఆశీర్వదించవలసిందిగా సాదరంగా ఆహ్వానిస్తున్నాము.",
         muhurthamBannerLabel: "వివాహ సుముహూర్తం",
         muhurthamBannerDetail:
-          "శ్రీ పరాభవ నామ సంవత్సరం • మార్గశిర శుద్ధ నవమి తిథి • ఉత్తరాభాద్ర నక్షత్రం • శుక్రవారం, 18 డిసెంబర్ 2026, తెల్లవారుజామున గం|| 5:00 నుండి 6:00 ల మధ్య (శుభ వృశ్చిక లగ్నం)",
-        countdownEyebrow: "పవిత్ర వివాహ ముహూర్తానికి సమయం",
+          "శుక్రవారం, 18 డిసెంబర్ 2026 • ఉదయం గం|| 5:00 నుండి 6:00 ల మధ్య • వృశ్చిక లగ్నం (మార్గశిర శుద్ధ నవమి)",
+        countdownEyebrow: "శుభ ముహూర్త సమయానికి ఇంకా",
         cdDaysLabel: "రోజులు",
         cdHoursLabel: "గంటలు",
         cdMinsLabel: "నిమిషాలు",
@@ -1124,48 +1157,58 @@
         lineageHeading: "వరుడు & వధువు",
         groomRoleBadge: "వరుడు",
         groomCardName: "గోవిందు ప్రశాంత్ రెడ్డి",
-        elderSonOf: "జ్యేష్ఠ పుత్రుడు",
+        elderSonOf: "వీరి జ్యేష్ఠ పుత్రుడు",
         groomParents: FAMILY_NAMES.te.groomParents,
         groomVillage: FAMILY_NAMES.te.groomVillage,
         brideRoleBadge: "వధువు",
         brideCardName: "కొర్రు జ్యోత్స్న",
-        onlyDaughterOf: "ఏకైక పుత్రిక",
+        onlyDaughterOf: "వీరి ఏకైక పుత్రిక",
         brideParents: FAMILY_NAMES.te.brideParents,
         brideVillage: FAMILY_NAMES.te.brideVillage,
-        eventsEyebrow: "వివాహ వేడుకల వివరాలు",
-        eventsHeading: "శుభ కార్యక్రమాలు",
-        receptionTag: "సాయంత్రపు విందు & వేడుక",
+        eventsEyebrow: "శుభ వేడుకలు",
+        eventsHeading: "వివాహ కార్యక్రమాలు",
+        receptionTag: "సాయంత్రపు వేడుక",
         receptionTitle: "వివాహ రిసెప్షన్",
         receptionDate: "గురువారం, 17 డిసెంబర్ 2026",
-        receptionTime: "రాత్రి 7:00 గం||ల నుండి (విందు భోజనంతో)",
+        receptionTime: "రాత్రి 7:00 గంటల నుండి (విందు భోజనంతో)",
         venueShortName: "గోకుల్ కళ్యాణ మండపం, మినికి గ్రామం, రామసముద్రం మండలం, అన్నమయ్య జిల్లా",
         muhurthamTag: "పవిత్ర సుముహూర్తం",
         muhurthamTitle: "కళ్యాణ సుముహూర్తం",
         muhurthamDate: "శుక్రవారం, 18 డిసెంబర్ 2026",
-        muhurthamTime: "తెల్లవారుజామున 5:00 – 6:00 గం|| (వృశ్చిక లగ్నం)",
-        muhurthamLunarNote: "మార్గశిర శుద్ధ నవమి తిథి • ఉత్తరాభాద్ర నక్షత్రం",
+        muhurthamTime: "ఉదయం గం|| 5:00 నుండి 6:00 ల మధ్య (వృశ్చిక లగ్నం)",
+        muhurthamLunarNote: "మార్గశిర శుద్ధ నవమి • ఉత్తరాభాద్ర నక్షత్రం",
         addCalendarBtn: "క్యాలెండర్‌లో చేర్చండి (.ics)",
-        venueEyebrow: "వివాహ వేదిక & ఆతిథ్యం",
+        venueEyebrow: "కళ్యాణ వేదిక & ఆతిథ్యం",
         venueHeading: "గోకుల్ కళ్యాణ మండపం",
         venueAddress: "మినికి గ్రామం, రామసముద్రం మండలం, అన్నమయ్య జిల్లా, ఆంధ్రప్రదేశ్",
         openMapsBtn: "గూగుల్ మ్యాప్స్ తెరవండి",
         shareWhatsappBtn: "వాట్సాప్‌లో షేర్ చేయండి",
-        hospitalityHeading: "ఆహ్వానించువారు & ఆతిథ్యం — గోవిందు కుటుంబం",
-        footerBlessing: "ఓం శ్రీ లక్ష్మీ నరసింహ స్వామి ప్రసన్న ॥",
-        footerSignoff: "మీ రాకకై ఎదురుచూస్తున్నాము • గోవిందు కుటుంబం",
-        musicOn: "సంగీతం • ఆన్",
-        musicOff: "సంగీతం • ఆఫ్",
-        toastLang: "భాష తెలుగులోకి మార్చబడింది",
-        toastBlessings: "నూతన వధూవరులపై మంగళ అక్షతలు & పూల వర్షం ✨"
+        hospitalityHeading: "ఆహ్వానించువారు & ఆతిథ్యం — గోవిందు కుటుంబ సభ్యులు",
+        footerBlessing: "ఓం శ్రీ లక్ష్మీ నరసింహ స్వామి ప్రసన్న",
+        footerSignoff: "మీ రాకకై ఎదురుచూస్తూ... • గోవిందు కుటుంబం",
+        toastLang: "ఆహ్వాన పత్రిక తెలుగులోకి మార్చబడింది",
+        toastCalendar: "క్యాలెండర్ ఆహ్వానం (.ics) డౌన్‌లోడ్ చేయబడింది!"
       }
     };
 
-    // =========================================================================
-    // 3. STATE & BILINGUAL SWITCHER
-    // =========================================================================
     let currentLang = "en";
-    let doorsOpened = false;
-    let toastTimer = null;
+    let isGateOpened = false;
+
+    function fitSingleLineText() {
+      document.querySelectorAll(".single-line-fit").forEach((el) => {
+        el.style.fontSize = "";
+        const parent = el.parentElement;
+        if (!parent) return;
+        const availableWidth = parent.clientWidth - 8;
+        if (availableWidth <= 0) return;
+
+        let computedSize = parseFloat(window.getComputedStyle(el).fontSize);
+        while (el.scrollWidth > availableWidth && computedSize > 11) {
+          computedSize -= 0.5;
+          el.style.fontSize = computedSize + "px";
+        }
+      });
+    }
 
     function showToast(message) {
       const toast = document.getElementById("toast-banner");
@@ -1173,530 +1216,170 @@
       toast.textContent = message;
       toast.classList.remove("opacity-0", "translate-y-4");
       toast.classList.add("opacity-100", "translate-y-0");
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
         toast.classList.add("opacity-0", "translate-y-4");
         toast.classList.remove("opacity-100", "translate-y-0");
-      }, 2600);
-    }
-
-    function fitSingleLineText() {
-      const elements = document.querySelectorAll(".single-line-fit");
-      elements.forEach((el) => {
-        el.style.fontSize = "";
-        const parent = el.parentElement;
-        if (!parent) return;
-        const maxWidth = parent.clientWidth - 8;
-        if (maxWidth <= 0) return;
-
-        let computedSize = parseFloat(window.getComputedStyle(el).fontSize);
-        const minSize = 12;
-        while (el.scrollWidth > maxWidth && computedSize > minSize) {
-          computedSize -= 0.5;
-          el.style.fontSize = computedSize + "px";
-        }
-      });
-    }
-
-    function updateToggleVisuals(lang) {
-      const isTe = lang === "te";
-
-      // Sticky Top Bar Slider
-      const topSlider = document.getElementById("lang-slider");
-      const topEn = document.getElementById("btn-lang-en");
-      const topTe = document.getElementById("btn-lang-te");
-      if (topSlider && topEn && topTe) {
-        topSlider.style.transform = isTe ? "translateX(100%)" : "translateX(0%)";
-        topEn.setAttribute("aria-pressed", String(!isTe));
-        topTe.setAttribute("aria-pressed", String(isTe));
-        topEn.classList.toggle("text-goldBright", !isTe);
-        topEn.classList.toggle("text-templeMaroon", isTe);
-        topTe.classList.toggle("text-goldBright", isTe);
-        topTe.classList.toggle("text-templeMaroon", !isTe);
-      }
-
-      // Cover Doors Slider
-      const coverSlider = document.getElementById("cover-lang-slider");
-      const coverEn = document.getElementById("cover-btn-en");
-      const coverTe = document.getElementById("cover-btn-te");
-      if (coverSlider && coverEn && coverTe) {
-        coverSlider.style.transform = isTe ? "translateX(100%)" : "translateX(0%)";
-        coverEn.classList.toggle("text-templeMaroonDeep", !isTe);
-        coverEn.classList.toggle("text-goldBright", isTe);
-        coverTe.classList.toggle("text-templeMaroonDeep", isTe);
-        coverTe.classList.toggle("text-goldBright", !isTe);
-      }
-
-      // Music Label
-      const musicLabel = document.getElementById("music-label");
-      if (musicLabel) {
-        musicLabel.textContent = musicWanted ? I18N[lang].musicOn : I18N[lang].musicOff;
-      }
+      }, 2800);
     }
 
     function setLanguage(lang, silent = false) {
       if (!I18N[lang]) return;
       currentLang = lang;
-      document.documentElement.lang = lang;
-
       const dict = I18N[lang];
+      document.documentElement.lang = lang === "te" ? "te" : "en";
+
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
         if (dict[key] !== undefined) {
           el.textContent = dict[key];
-        }
-        if (lang === "te") {
-          el.classList.add("font-telugu");
-        } else if (!el.id.includes("btn-lang-te") && !el.id.includes("cover-btn-te")) {
-          el.classList.remove("font-telugu");
+          if (lang === "te") {
+            el.classList.add("font-telugu");
+          } else {
+            el.classList.remove("font-telugu");
+          }
         }
       });
 
-      updateToggleVisuals(lang);
-
-      // Update URL query string cleanly without reloading
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set("lang", lang);
-        window.history.replaceState({}, "", url.toString());
-      } catch (e) {
-        // Ignore history restriction in sandboxed iframes
+      const musicLabel = document.getElementById("music-label");
+      if (musicLabel) {
+        musicLabel.textContent = isAudioRunning ? dict.musicOn : dict.musicOff;
       }
 
-      requestAnimationFrame(() => {
-        fitSingleLineText();
-      });
+      const isTe = lang === "te";
+      const coverSlider = document.getElementById("cover-lang-slider");
+      const navSlider = document.getElementById("nav-lang-slider");
+      if (coverSlider) coverSlider.style.transform = isTe ? "translateX(100%)" : "translateX(0%)";
+      if (navSlider) navSlider.style.transform = isTe ? "translateX(100%)" : "translateX(0%)";
 
-      if (!silent) {
-        showToast(dict.toastLang);
+      const coverEn = document.getElementById("cover-btn-en");
+      const coverTe = document.getElementById("cover-btn-te");
+      const navEn = document.getElementById("nav-btn-en");
+      const navTe = document.getElementById("nav-btn-te");
+
+      if (coverEn && coverTe) {
+        coverEn.classList.toggle("text-templeMaroonDeep", !isTe);
+        coverEn.classList.toggle("text-goldBright", isTe);
+        coverTe.classList.toggle("text-templeMaroonDeep", isTe);
+        coverTe.classList.toggle("text-goldBright", !isTe);
       }
+      if (navEn && navTe) {
+        navEn.classList.toggle("text-templeMaroonDeep", !isTe);
+        navEn.classList.toggle("text-goldBright", isTe);
+        navTe.classList.toggle("text-templeMaroonDeep", isTe);
+        navTe.classList.toggle("text-goldBright", !isTe);
+      }
+
+      requestAnimationFrame(fitSingleLineText);
+      if (!silent) showToast(dict.toastLang);
     }
 
     // =========================================================================
-    // 4. OPENING DOORS & CELEBRATORY POPPER BLAST + PETAL CANVAS
+    // 2. SPLIT OPENING DOORS & CELEBRATORY POPPER BLAST
     // =========================================================================
-    const canvas = document.getElementById("petals-canvas");
-    const ctx = canvas ? canvas.getContext("2d") : null;
-    let particles = [];
-
-    function resizeCanvas() {
-      if (!canvas) return;
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-
-    function spawnAmbientPetal(fromTop = true) {
-      if (!canvas) return;
-      const colors = ["#E8C478", "#F59E0B", "#D97706", "#8E1B33", "#FDE68A"];
-      particles.push({
-        type: "petal",
-        x: Math.random() * canvas.width,
-        y: fromTop ? -14 : Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.85,
-        vy: 0.75 + Math.random() * 1.15,
-        size: 4 + Math.random() * 5,
-        rotation: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.04,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        alpha: 0.75,
-        drag: 1,
-        gravity: 0
-      });
-    }
-
-    function triggerPopperBlast() {
-      if (!canvas) return;
-      const w = canvas.width;
-      const h = canvas.height;
-      const palette = ["#F6DFA4", "#E5B85C", "#F59E0B", "#8E1B33", "#184A3B", "#FFF3D1"];
-
-      // Dual-cannon celebration popper from left-center and right-center
-      const origins = [
-        { x: w * 0.36, y: h * 0.54, baseAngle: -Math.PI * 0.62 },
-        { x: w * 0.64, y: h * 0.54, baseAngle: -Math.PI * 0.38 }
-      ];
-
-      origins.forEach((origin) => {
-        for (let i = 0; i < 65; i++) {
-          const spread = (Math.random() - 0.5) * 1.15;
-          const angle = origin.baseAngle + spread;
-          const speed = 6 + Math.random() * 12;
-          const isRibbon = i % 3 === 0;
-          particles.push({
-            type: isRibbon ? "ribbon" : "confetti",
-            x: origin.x,
-            y: origin.y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 2,
-            size: isRibbon ? 8 + Math.random() * 6 : 5 + Math.random() * 5,
-            rotation: Math.random() * Math.PI * 2,
-            vRot: (Math.random() - 0.5) * 0.22,
-            color: palette[Math.floor(Math.random() * palette.length)],
-            alpha: 1,
-            drag: 0.965,
-            gravity: 0.24
-          });
-        }
-      });
-    }
-
-    function triggerPetalBurst() {
-      if (!canvas) return;
-      for (let i = 0; i < 48; i++) {
-        spawnAmbientPetal(true);
-        const p = particles[particles.length - 1];
-        p.vy = 1.8 + Math.random() * 2.6;
-        p.vx = (Math.random() - 0.5) * 2.4;
-      }
-      showToast(I18N[currentLang].toastBlessings);
-    }
-
-    function animateParticles() {
-      if (!ctx || !canvas) return;
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // Keep subtle ambient petals drifting gently
-      if (particles.filter((p) => p.type === "petal").length < 18 && Math.random() < 0.08) {
-        spawnAmbientPetal(true);
-      }
-
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.vx *= p.drag;
-        p.vy = p.vy * p.drag + p.gravity;
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rotation += p.vRot;
-
-        if (p.type !== "petal" && p.y > canvas.height * 0.72) {
-          p.alpha -= 0.018;
-        }
-
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rotation);
-        ctx.globalAlpha = Math.max(0, p.alpha);
-        ctx.fillStyle = p.color;
-
-        if (p.type === "ribbon") {
-          ctx.fillRect(-p.size * 0.8, -2.2, p.size * 1.6, 4.4);
-        } else if (p.type === "confetti") {
-          ctx.fillRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size * 0.72);
-        } else {
-          ctx.beginPath();
-          ctx.ellipse(0, 0, p.size, p.size * 0.58, 0, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
-
-        if (p.y > canvas.height + 30 || p.alpha <= 0) {
-          particles.splice(i, 1);
-        }
-      }
-
-      requestAnimationFrame(animateParticles);
-    }
-
     function openInvitationDoors() {
-      if (doorsOpened) return;
-      doorsOpened = true;
+      if (isGateOpened) return;
+      isGateOpened = true;
 
       const gate = document.getElementById("opening-gate");
       const body = document.getElementById("page-body");
-      const topBar = document.getElementById("sticky-top-bar");
-
       if (gate) gate.classList.add("gate-open");
       if (body) body.classList.remove("overflow-hidden");
 
-      // Fire celebratory popper blast & harp glissando
+      ensureAudioStarted();
       triggerPopperBlast();
-      ensureAudioStarted(true);
 
-      // Reveal sticky bilingual & music bar
-      setTimeout(() => {
-        if (topBar) {
-          topBar.classList.remove("opacity-0", "-translate-y-full", "pointer-events-none");
-          topBar.classList.add("opacity-100", "translate-y-0");
-        }
-        fitSingleLineText();
-      }, 450);
-
-      // Remove gate from pointer hit-testing after doors slide open
       setTimeout(() => {
         if (gate) gate.style.display = "none";
+        fitSingleLineText();
       }, 1350);
     }
 
     // =========================================================================
-    // 5. LIVE COUNTDOWN TO 18 DECEMBER 2026, 5:00 AM IST
+    // 3. LIVE COUNTDOWN & .ICS CALENDAR / WHATSAPP HELPERS
     // =========================================================================
     function updateCountdown() {
-      const targetTime = new Date("2026-12-18T05:00:00+05:30").getTime();
+      const target = new Date("2026-12-18T05:00:00+05:30").getTime();
       const now = Date.now();
-      const diff = Math.max(0, targetTime - now);
+      const diff = Math.max(0, target - now);
 
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const mins = Math.floor((diff / (1000 * 60)) % 60);
       const secs = Math.floor((diff / 1000) % 60);
 
-      const pad = (n) => String(n).padStart(2, "0");
-      const elD = document.getElementById("cd-days");
-      const elH = document.getElementById("cd-hours");
-      const elM = document.getElementById("cd-mins");
-      const elS = document.getElementById("cd-secs");
+      const dEl = document.getElementById("cd-days");
+      const hEl = document.getElementById("cd-hours");
+      const mEl = document.getElementById("cd-mins");
+      const sEl = document.getElementById("cd-secs");
 
-      if (elD) elD.textContent = pad(days);
-      if (elH) elH.textContent = pad(hours);
-      if (elM) elM.textContent = pad(mins);
-      if (elS) elS.textContent = pad(secs);
+      if (dEl) dEl.textContent = String(days).padStart(2, "0");
+      if (hEl) hEl.textContent = String(hours).padStart(2, "0");
+      if (mEl) mEl.textContent = String(mins).padStart(2, "0");
+      if (sEl) sEl.textContent = String(secs).padStart(2, "0");
     }
 
-    // =========================================================================
-    // 6. CALENDAR (.ICS) DOWNLOAD & WHATSAPP SHARE
-    // =========================================================================
     function downloadICS(eventType) {
       const isReception = eventType === "reception";
-      const summary = isReception
+      const title = isReception
         ? "Wedding Reception: Chi. Govindu Prashanth Reddy & Chi. La. Sow. Korru Jyothsna"
         : "Kalyana Sumuhurtham: Chi. Govindu Prashanth Reddy & Chi. La. Sow. Korru Jyothsna";
-      // IST (UTC+5:30): Dec 17 19:00 IST = 13:30 UTC; Dec 18 05:00 IST = Dec 17 23:30 UTC
       const dtStart = isReception ? "20261217T133000Z" : "20261217T233000Z";
       const dtEnd = isReception ? "20261217T173000Z" : "20261218T003000Z";
-      const description = isReception
-        ? "Govindu Family cordially invites you to the Wedding Reception on Thursday, 17th December 2026 from 7:00 PM onwards at Gokul Kalyana Mandapam, Miniki Village, Ramasamudram Mandal, Annamayya District."
-        : "Govindu Family cordially invites you to the Kalyana Sumuhurtham on Friday, 18th December 2026 (5:00 AM - 6:00 AM IST, Vruschika Lagnam) at Gokul Kalyana Mandapam, Miniki Village, Ramasamudram Mandal, Annamayya District.";
-      const filename = isReception
-        ? "Prashanth-Jyothsna-Reception-Dec17.ics"
-        : "Prashanth-Jyothsna-Sumuhurtham-Dec18.ics";
+      const location = "Gokul Kalyana Mandapam, Miniki Village, Ramasamudram Mandal, Annamayya District, Andhra Pradesh";
+      const description =
+        "Om Sri Lakshmi Narasimha Swamy Prasanna. Govindu Family cordially invites you to celebrate the wedding of Chi. Govindu Prashanth Reddy & Chi. La. Sow. Korru Jyothsna.";
 
-      const icsLines = [
+      const icsContent = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Govindu Family//Wedding Invitation//EN",
-        "CALSCALE:GREGORIAN",
+        "PRODID:-//Govindu Family Wedding//Invitation//EN",
         "BEGIN:VEVENT",
-        "UID:govindu-wedding-" + eventType + "-2026@invitation",
-        "DTSTAMP:20260101T000000Z",
-        "DTSTART:" + dtStart,
-        "DTEND:" + dtEnd,
-        "SUMMARY:" + summary,
-        "DESCRIPTION:" + description,
-        "LOCATION:Gokul Kalyana Mandapam, Miniki Village, Ramasamudram Mandal, Annamayya District, Andhra Pradesh",
+        `UID:govindu-wedding-${eventType}-2026@prashanthjyothsna`,
+        `DTSTAMP:20260101T000000Z`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        `SUMMARY:${title}`,
+        `LOCATION:${location}`,
+        `DESCRIPTION:${description}`,
         "END:VEVENT",
         "END:VCALENDAR"
       ].join("\r\n");
 
-      const blob = new Blob([icsLines], { type: "text/calendar;charset=utf-8" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(link.href);
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = isReception ? "Prashanth-Jyothsna-Reception.ics" : "Prashanth-Jyothsna-Muhurtham.ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
 
-      showToast(
-        currentLang === "te"
-          ? "క్యాలెండర్ ఈవెంట్ డౌన్‌లోడ్ చేయబడింది 🗓️"
-          : "Calendar event downloaded 🗓️"
-      );
+      showToast(I18N[currentLang].toastCalendar);
     }
 
     function shareWhatsApp() {
       const shareUrl = window.location.href;
       const text =
         currentLang === "te"
-          ? "ఓం శ్రీ లక్ష్మీ నరసింహ స్వామి ప్రసన్న ॥\n\nగోవిందు వారి వివాహ ఆహ్వాన పత్రిక\nచి|| గోవిందు ప్రశాంత్ రెడ్డి & చి|| ల|| సౌ|| కొర్రు జ్యోత్స్న\n\nరిసెప్షన్: 17 డిసెంబర్ 2026, రాత్రి 7:00 గం|| నుండి\nసుముహూర్తం: 18 డిసెంబర్ 2026, ఉదయం 5:00 – 6:00 గం||\nవేదిక: గోకుల్ కళ్యాణ మండపం, మినికి గ్రామం, రామసముద్రం మండలం, అన్నమయ్య జిల్లా\n\nడిజిటల్ ఆహ్వాన పత్రిక: " +
-            shareUrl
-          : "Om Sri Lakshmi Narasimha Swamy Prasanna\n\nGovindu Family Wedding Invitation\nChi. Govindu Prashanth Reddy & Chi. La. Sow. Korru Jyothsna\n\nReception: Thursday, 17th Dec 2026 (7:00 PM Onwards)\nSumuhurtham: Friday, 18th Dec 2026 (5:00 AM – 6:00 AM)\nVenue: Gokul Kalyana Mandapam, Miniki Village, Ramasamudram Mandal, Annamayya District\n\nView Digital Invitation: " +
-            shareUrl;
+          ? `ఓం శ్రీ లక్ష్మీ నరసింహ స్వామి ప్రసన్న 🙏\nగోవిందు వారి పెండ్లి పిలుపు: చి|| గోవిందు ప్రశాంత్ రెడ్డి & చి|| ల|| సౌ|| కొర్రు జ్యోత్స్న వివాహ ఆహ్వానం (డిసెంబర్ 17 & 18, 2026).\nవేదిక: గోకుల్ కళ్యాణ మండపం, మినికి గ్రామం, రామసముద్రం మండలం.\nఆహ్వాన పత్రిక లింక్: ${shareUrl}`
+          : `Om Sri Lakshmi Narasimha Swamy Prasanna 🙏\nGovindu Family Wedding Invitation: Chi. Govindu Prashanth Reddy & Chi. La. Sow. Korru Jyothsna (Dec 17 & 18, 2026).\nVenue: Gokul Kalyana Mandapam, Miniki Village, Ramasamudram Mandal, Annamayya Dt.\nView Invitation: ${shareUrl}`;
 
-      const waUrl = "https://wa.me/?text=" + encodeURIComponent(text);
-      window.open(waUrl, "_blank", "noopener,noreferrer");
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     }
 
     // =========================================================================
-    // 7. WEB AUDIO API: CONCERT HARP, VELVET STRINGS & BANSURI FLUTE
+    // 4. REAL VOCAL / STUDIO SONG AUDIO PLAYER + WARM ACOUSTIC FALLBACK
     // =========================================================================
-    let audioCtx = null;
-    let masterGain = null;
+    const bgAudio = document.getElementById("bg-wedding-audio");
     let musicWanted = true;
     let isAudioRunning = false;
-    let schedulerTimer = null;
-    let stepIndex = 0;
-
-    // Raga Mohanam (Pentatonic Major: Sa Re2 Ga3 Pa Dha2 Sa') in D Major
-    const HARP_NOTES = [293.66, 329.63, 369.99, 440.0, 493.88, 587.33, 493.88, 440.0];
-    const FLUTE_PHRASE = [587.33, 659.25, 739.99, 880.0, 739.99, 659.25, 587.33, 493.88];
-    const STRING_CHORDS = [
-      [146.83, 220.0, 293.66],
-      [164.81, 246.94, 329.63],
-      [185.0, 220.0, 369.99],
-      [146.83, 220.0, 293.66]
-    ];
-
-    function initAudioEngine() {
-      if (audioCtx) return;
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-
-      audioCtx = new AudioContextClass();
-      masterGain = audioCtx.createGain();
-      masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-
-      // Warm Stereo Acoustic Echo
-      const delay = audioCtx.createDelay();
-      delay.delayTime.value = 0.36;
-      const feedback = audioCtx.createGain();
-      feedback.gain.value = 0.28;
-      const delayFilter = audioCtx.createBiquadFilter();
-      delayFilter.type = "lowpass";
-      delayFilter.frequency.value = 1800;
-
-      delay.connect(delayFilter);
-      delayFilter.connect(feedback);
-      feedback.connect(delay);
-      delayFilter.connect(masterGain);
-
-      masterGain.connect(audioCtx.destination);
-      masterGain._delayNode = delay;
-    }
-
-    function playHarpPluck(freq, time, duration = 1.9, volume = 0.14) {
-      if (!audioCtx || !masterGain) return;
-      const osc = audioCtx.createOscillator();
-      const overtone = audioCtx.createOscillator();
-      const filter = audioCtx.createBiquadFilter();
-      const env = audioCtx.createGain();
-
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(freq, time);
-      overtone.type = "sine";
-      overtone.frequency.setValueAtTime(freq * 2, time);
-
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(2400, time);
-      filter.frequency.exponentialRampToValueAtTime(520, time + duration);
-
-      env.gain.setValueAtTime(0.0001, time);
-      env.gain.linearRampToValueAtTime(volume, time + 0.02);
-      env.gain.exponentialRampToValueAtTime(0.0001, time + duration);
-
-      const overtoneGain = audioCtx.createGain();
-      overtoneGain.gain.value = 0.25;
-
-      osc.connect(filter);
-      overtone.connect(overtoneGain);
-      overtoneGain.connect(filter);
-      filter.connect(env);
-      env.connect(masterGain);
-      if (masterGain._delayNode) env.connect(masterGain._delayNode);
-
-      osc.start(time);
-      overtone.start(time);
-      osc.stop(time + duration + 0.05);
-      overtone.stop(time + duration + 0.05);
-    }
-
-    function playVelvetStrings(freqs, time, duration = 3.6) {
-      if (!audioCtx || !masterGain) return;
-      freqs.forEach((f) => {
-        const osc = audioCtx.createOscillator();
-        const filter = audioCtx.createBiquadFilter();
-        const env = audioCtx.createGain();
-
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(f, time);
-
-        filter.type = "lowpass";
-        filter.frequency.setValueAtTime(680, time);
-
-        env.gain.setValueAtTime(0.0001, time);
-        env.gain.linearRampToValueAtTime(0.026, time + 0.9);
-        env.gain.linearRampToValueAtTime(0.02, time + duration - 0.8);
-        env.gain.exponentialRampToValueAtTime(0.0001, time + duration);
-
-        osc.connect(filter);
-        filter.connect(env);
-        env.connect(masterGain);
-
-        osc.start(time);
-        osc.stop(time + duration + 0.05);
-      });
-    }
-
-    function playBansuriNote(freq, time, duration = 1.5) {
-      if (!audioCtx || !masterGain) return;
-      const osc = audioCtx.createOscillator();
-      const vibrato = audioCtx.createOscillator();
-      const vibGain = audioCtx.createGain();
-      const env = audioCtx.createGain();
-
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq * 0.985, time);
-      osc.frequency.linearRampToValueAtTime(freq, time + 0.14);
-
-      vibrato.type = "sine";
-      vibrato.frequency.setValueAtTime(5.2, time);
-      vibGain.gain.setValueAtTime(3.5, time);
-      vibrato.connect(vibGain);
-      vibGain.connect(osc.frequency);
-
-      env.gain.setValueAtTime(0.0001, time);
-      env.gain.linearRampToValueAtTime(0.065, time + 0.25);
-      env.gain.exponentialRampToValueAtTime(0.0001, time + duration);
-
-      osc.connect(env);
-      env.connect(masterGain);
-      if (masterGain._delayNode) env.connect(masterGain._delayNode);
-
-      osc.start(time);
-      vibrato.start(time);
-      osc.stop(time + duration + 0.05);
-      vibrato.stop(time + duration + 0.05);
-    }
-
-    function playCelebratoryGlissando() {
-      if (!audioCtx || audioCtx.state !== "running") return;
-      const now = audioCtx.currentTime;
-      const gliss = [293.66, 329.63, 369.99, 440.0, 493.88, 587.33, 659.25, 739.99, 880.0];
-      gliss.forEach((f, idx) => {
-        playHarpPluck(f, now + idx * 0.065, 2.2, 0.15);
-      });
-    }
-
-    function startScheduler() {
-      if (isAudioRunning || !audioCtx) return;
-      isAudioRunning = true;
-
-      const tick = () => {
-        if (!musicWanted || !audioCtx || audioCtx.state !== "running") {
-          isAudioRunning = false;
-          return;
-        }
-        const now = audioCtx.currentTime;
-        const harpFreq = HARP_NOTES[stepIndex % HARP_NOTES.length];
-        playHarpPluck(harpFreq, now, 1.85, 0.12);
-
-        if (stepIndex % 8 === 0) {
-          const chord = STRING_CHORDS[Math.floor(stepIndex / 8) % STRING_CHORDS.length];
-          playVelvetStrings(chord, now, 3.8);
-        }
-
-        if (stepIndex % 4 === 2) {
-          const fluteFreq = FLUTE_PHRASE[Math.floor(stepIndex / 4) % FLUTE_PHRASE.length];
-          playBansuriNote(fluteFreq, now + 0.05, 1.55);
-        }
-
-        stepIndex++;
-        schedulerTimer = setTimeout(tick, 460);
-      };
-
-      tick();
-    }
+    let fallbackCtx = null;
+    let fallbackTimer = null;
 
     function updateMusicUI(isPlaying) {
+      isAudioRunning = isPlaying;
       const eq = document.getElementById("music-eq");
       const label = document.getElementById("music-label");
       if (eq) {
@@ -1707,66 +1390,364 @@
       }
     }
 
-    function ensureAudioStarted(withGlissando = false) {
-      if (!musicWanted) return;
-      initAudioEngine();
-      if (!audioCtx) return;
+    function stopFallbackPad() {
+      if (fallbackTimer) {
+        clearInterval(fallbackTimer);
+        fallbackTimer = null;
+      }
+    }
 
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume().then(() => {
-          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-          masterGain.gain.linearRampToValueAtTime(0.85, audioCtx.currentTime + 0.5);
-          if (withGlissando) playCelebratoryGlissando();
-          startScheduler();
-          updateMusicUI(true);
-        }).catch(() => {});
-      } else if (audioCtx.state === "running") {
-        masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-        masterGain.gain.linearRampToValueAtTime(0.85, audioCtx.currentTime + 0.4);
-        if (withGlissando) playCelebratoryGlissando();
-        startScheduler();
+    function startFallbackPad() {
+      if (fallbackTimer || !musicWanted) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!fallbackCtx) fallbackCtx = new AudioCtx();
+        if (fallbackCtx.state === "suspended") fallbackCtx.resume();
+
+        // Warm, soft acoustic harp & string chord progression (Fmaj9 -> C/E -> Dm11 -> Bbmaj7)
+        const chords = [
+          [174.61, 220.0, 261.63, 329.63, 392.0],
+          [164.81, 196.0, 261.63, 329.63, 392.0],
+          [146.83, 220.0, 261.63, 349.23, 392.0],
+          [116.54, 174.61, 220.0, 293.66, 349.23]
+        ];
+        let step = 0;
+
+        const playStep = () => {
+          if (!musicWanted || !fallbackCtx) return;
+          const now = fallbackCtx.currentTime;
+          const chord = chords[Math.floor(step / 4) % chords.length];
+          const noteFreq = chord[step % chord.length];
+
+          // Gentle plucked harp note
+          const osc = fallbackCtx.createOscillator();
+          const gain = fallbackCtx.createGain();
+          const filter = fallbackCtx.createBiquadFilter();
+
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(noteFreq, now);
+
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(1100, now);
+          filter.frequency.exponentialRampToValueAtTime(340, now + 1.8);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.045, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(fallbackCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + 2.3);
+
+          // Warm string swell at start of each bar
+          if (step % 4 === 0) {
+            [chord[0], chord[2]].forEach((padFreq) => {
+              const padOsc = fallbackCtx.createOscillator();
+              const padGain = fallbackCtx.createGain();
+              padOsc.type = "sine";
+              padOsc.frequency.setValueAtTime(padFreq, now);
+
+              padGain.gain.setValueAtTime(0.0001, now);
+              padGain.gain.linearRampToValueAtTime(0.022, now + 0.8);
+              padGain.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+
+              padOsc.connect(padGain);
+              padGain.connect(fallbackCtx.destination);
+              padOsc.start(now);
+              padOsc.stop(now + 3.3);
+            });
+          }
+          step++;
+        };
+
+        playStep();
+        fallbackTimer = setInterval(playStep, 780);
         updateMusicUI(true);
+      } catch (e) {
+        updateMusicUI(false);
+      }
+    }
+
+    function ensureAudioStarted() {
+      if (!musicWanted || !bgAudio) return;
+      bgAudio.volume = 0.85;
+      const playPromise = bgAudio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            stopFallbackPad();
+            updateMusicUI(true);
+          })
+          .catch(() => {
+            // Plays warm acoustic harp & strings automatically until wedding-song.mp3 is added
+            startFallbackPad();
+          });
       }
     }
 
     function toggleMusic() {
+      if (!bgAudio) return;
       musicWanted = !musicWanted;
       if (musicWanted) {
-        ensureAudioStarted(false);
-        updateMusicUI(true);
+        bgAudio
+          .play()
+          .then(() => {
+            stopFallbackPad();
+            updateMusicUI(true);
+          })
+          .catch(() => {
+            startFallbackPad();
+          });
       } else {
-        if (schedulerTimer) {
-          clearTimeout(schedulerTimer);
-          schedulerTimer = null;
-        }
-        isAudioRunning = false;
-        if (audioCtx && masterGain) {
-          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-          masterGain.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);
-        }
+        bgAudio.pause();
+        stopFallbackPad();
         updateMusicUI(false);
       }
     }
 
     // =========================================================================
-    // 8. INITIALIZATION ON DOM READY
+    // 5. AMBIENT PETALS & DUAL-CANNON CELEBRATORY POPPER BLAST CANVAS
     // =========================================================================
-    window.addEventListener("DOMContentLoaded", () => {
-      // Detect ?lang=te or ?lang=en from URL
+    const canvas = document.getElementById("petals-canvas");
+    const ctx = canvas ? canvas.getContext("2d") : null;
+    const particles = [];
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function spawnAmbientPetal(fromTop = true) {
+      if (!canvas) return;
+      const colors = ["#E8C478", "#F59E0B", "#B91C1C", "#FDE68A"];
+      particles.push({
+        kind: "petal",
+        x: Math.random() * canvas.width,
+        y: fromTop ? -14 : Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.7,
+        vy: 0.65 + Math.random() * 1.1,
+        gravity: 0,
+        drag: 0.998,
+        size: 4 + Math.random() * 5,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.04,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: 0.65 + Math.random() * 0.3,
+        life: 9999
+      });
+    }
+
+    function triggerPetalBurst() {
+      if (!canvas) return;
+      const colors = ["#F6DFA4", "#E5B85C", "#F59E0B", "#9E1630", "#184A3B"];
+      for (let i = 0; i < 42; i++) {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.6;
+        const speed = 4 + Math.random() * 7;
+        particles.push({
+          kind: "petal",
+          x: canvas.width * 0.5 + (Math.random() - 0.5) * 80,
+          y: canvas.height * 0.42,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          gravity: 0.14,
+          drag: 0.985,
+          size: 5 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.14,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 0.95,
+          life: 160
+        });
+      }
+      showToast(currentLang === "te" ? "మీ ఆశీస్సులకు ధన్యవాదాలు ✨" : "Thank you for your warm blessings ✨");
+    }
+
+    function triggerPopperBlast() {
+      if (!canvas) return;
+      const palette = ["#F6DFA4", "#E5B85C", "#F59E0B", "#8E1B33", "#184A3B", "#FFF5D6"];
+      const cannons = [
+        { x: canvas.width * 0.18, y: canvas.height * 0.72, baseAngle: -Math.PI / 3 },
+        { x: canvas.width * 0.82, y: canvas.height * 0.72, baseAngle: (-2 * Math.PI) / 3 }
+      ];
+
+      cannons.forEach((cannon) => {
+        for (let i = 0; i < 65; i++) {
+          const spread = (Math.random() - 0.5) * 0.95;
+          const angle = cannon.baseAngle + spread;
+          const speed = 7 + Math.random() * 12;
+          particles.push({
+            kind: i % 3 === 0 ? "ribbon" : "confetti",
+            x: cannon.x,
+            y: cannon.y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            gravity: 0.24,
+            drag: 0.975,
+            size: 5 + Math.random() * 6,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.22,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            alpha: 1,
+            life: 175
+          });
+        }
+      });
+    }
+
+    function animateParticles() {
+      if (!ctx || !canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        p.life -= 1;
+
+        if (p.life <= 0 || p.y > canvas.height + 24) {
+          particles.splice(i, 1);
+          if (p.kind === "petal" && p.life > 1000) spawnAmbientPetal(true);
+          continue;
+        }
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.min(1, p.alpha * (p.life < 40 ? p.life / 40 : 1));
+        ctx.fillStyle = p.color;
+
+        if (p.kind === "ribbon") {
+          ctx.fillRect(-p.size * 1.2, -p.size * 0.35, p.size * 2.4, p.size * 0.7);
+        } else if (p.kind === "confetti") {
+          ctx.fillRect(-p.size * 0.6, -p.size * 0.6, p.size * 1.2, p.size * 1.2);
+        } else {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    // =========================================================================
+    // 6. DOM EVENT WIRING & INITIALIZATION
+    // =========================================================================
+    let uiEventsBound = false;
+
+    function bindInteractiveControls() {
+      if (uiEventsBound) return;
+      uiEventsBound = true;
+
+      const gate = document.getElementById("opening-gate");
+      if (gate) {
+        gate.addEventListener("click", () => openInvitationDoors());
+      }
+
+      const coverLangGroup = document.getElementById("cover-lang-group");
+      if (coverLangGroup) {
+        coverLangGroup.addEventListener("click", (e) => e.stopPropagation());
+      }
+
+      const coverBtnEn = document.getElementById("cover-btn-en");
+      if (coverBtnEn) {
+        coverBtnEn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setLanguage("en");
+        });
+      }
+
+      const coverBtnTe = document.getElementById("cover-btn-te");
+      if (coverBtnTe) {
+        coverBtnTe.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setLanguage("te");
+        });
+      }
+
+      const coverOpenBtn = document.getElementById("cover-open-btn");
+      if (coverOpenBtn) {
+        coverOpenBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openInvitationDoors();
+        });
+      }
+
+      const navBtnEn = document.getElementById("nav-btn-en");
+      if (navBtnEn) {
+        navBtnEn.addEventListener("click", () => setLanguage("en"));
+      }
+
+      const navBtnTe = document.getElementById("nav-btn-te");
+      if (navBtnTe) {
+        navBtnTe.addEventListener("click", () => setLanguage("te"));
+      }
+
+      const musicToggleBtn = document.getElementById("music-toggle-btn");
+      if (musicToggleBtn) {
+        musicToggleBtn.addEventListener("click", () => toggleMusic());
+      }
+
+      const songFileInput = document.getElementById("song-file-input");
+      if (songFileInput && bgAudio) {
+        songFileInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const objectUrl = URL.createObjectURL(file);
+          bgAudio.src = objectUrl;
+          musicWanted = true;
+          stopFallbackPad();
+          bgAudio
+            .play()
+            .then(() => {
+              updateMusicUI(true);
+              showToast(`♪ Playing: ${file.name}`);
+            })
+            .catch(() => updateMusicUI(false));
+        });
+      }
+
+      const showerBlessingsBtn = document.getElementById("shower-blessings-btn");
+      if (showerBlessingsBtn) {
+        showerBlessingsBtn.addEventListener("click", () => triggerPetalBurst());
+      }
+
+      document.querySelectorAll("[data-ics-event]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const eventType = btn.getAttribute("data-ics-event");
+          if (eventType) downloadICS(eventType);
+        });
+      });
+
+      const shareWhatsappBtn = document.getElementById("share-whatsapp-btn");
+      if (shareWhatsappBtn) {
+        shareWhatsappBtn.addEventListener("click", () => shareWhatsApp());
+      }
+    }
+
+    function initializeInvitation() {
+      bindInteractiveControls();
+
       const params = new URLSearchParams(window.location.search);
       const initialLang = params.get("lang") === "te" ? "te" : "en";
       setLanguage(initialLang, true);
 
-      // Start countdown immediately
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      // Setup ambient golden petals canvas
       resizeCanvas();
       for (let i = 0; i < 16; i++) spawnAmbientPetal(false);
       animateParticles();
 
-      // IntersectionObserver for smooth scroll reveals
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -1780,23 +1761,16 @@
       );
       document.querySelectorAll(".reveal-section").forEach((sec) => observer.observe(sec));
 
-      // Attempt immediate autoplay where browser permits; also unlock on first user interaction
-      ensureAudioStarted(false);
+      ensureAudioStarted();
       const unlockFirstTouch = () => {
-        if (musicWanted) ensureAudioStarted(false);
+        if (musicWanted) ensureAudioStarted();
         window.removeEventListener("pointerdown", unlockFirstTouch);
         window.removeEventListener("keydown", unlockFirstTouch);
       };
       window.addEventListener("pointerdown", unlockFirstTouch, { passive: true });
       window.addEventListener("keydown", unlockFirstTouch, { passive: true });
-    });
+    }
 
-    window.addEventListener("resize", () => {
-      resizeCanvas();
-      fitSingleLineText();
-    });
-
-    // Expose global handlers explicitly
     window.openInvitationDoors = openInvitationDoors;
     window.setLanguage = setLanguage;
     window.toggleMusic = toggleMusic;
@@ -1804,6 +1778,17 @@
     window.triggerPopperBlast = triggerPopperBlast;
     window.downloadICS = downloadICS;
     window.shareWhatsApp = shareWhatsApp;
+
+    if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", initializeInvitation);
+    } else {
+      initializeInvitation();
+    }
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      fitSingleLineText();
+    });
   </script>
 </body>
 </html>
