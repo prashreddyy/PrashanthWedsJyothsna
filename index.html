@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth overflow-x-hidden">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -66,7 +66,8 @@
     body {
       background-color: var(--ivory-bg);
       color: #241918;
-      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -205,9 +206,10 @@
 
     /* Music Equalizer Bars */
     @keyframes eqDance {
-      0%, 100% { height: 4px; }
-      50% { height: 14px; }
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
     }
+    .eq-playing span { transform-origin: bottom; will-change: transform; }
     .eq-playing span:nth-child(1) { animation: eqDance 0.85s ease-in-out infinite; }
     .eq-playing span:nth-child(2) { animation: eqDance 0.65s ease-in-out 0.2s infinite; }
     .eq-playing span:nth-child(3) { animation: eqDance 0.95s ease-in-out 0.35s infinite; }
@@ -398,7 +400,7 @@
   <!-- ===================================================================== -->
   <!-- STICKY TOP BILINGUAL & MUSIC CONTROL BAR                              -->
   <!-- ===================================================================== -->
-  <header class="fixed top-0 inset-x-0 z-40 bg-pearlSilk/90 backdrop-blur-md border-b border-goldMid/35 shadow-topBar">
+  <header class="fixed top-0 inset-x-0 z-40 bg-pearlSilk/95 border-b border-goldMid/35 shadow-topBar" style="transform: translateZ(0);">
     <div class="max-w-4xl mx-auto px-2.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3">
       <!-- Left Monogram Crest -->
       <a href="#hero" class="shrink-0 flex items-center gap-2 group">
@@ -489,9 +491,9 @@
           class="btn-sanctuary inline-flex items-center gap-1.5 sm:gap-2 rounded-l-full bg-ivoryCard hover:bg-sandalCream border border-goldMid/55 px-2.5 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-semibold text-templeMaroon shadow-sm"
         >
           <span id="music-eq" class="eq-playing inline-flex items-end gap-[2px] h-3.5 w-3">
-            <span class="w-[2.5px] bg-templeMaroon rounded-full h-1.5"></span>
-            <span class="w-[2.5px] bg-goldMid rounded-full h-3"></span>
-            <span class="w-[2.5px] bg-templeMaroon rounded-full h-2"></span>
+            <span class="w-[2.5px] bg-templeMaroon rounded-full h-3"></span>
+            <span class="w-[2.5px] bg-goldMid rounded-full h-3.5"></span>
+            <span class="w-[2.5px] bg-templeMaroon rounded-full h-2.5"></span>
           </span>
           <span id="music-label" data-i18n="musicOn">Music • On</span>
         </button>
@@ -513,7 +515,7 @@
   <!-- ===================================================================== -->
   <!-- MAIN WEDDING INVITATION CONTENT (FLOWING EDITORIAL SCROLL)            -->
   <!-- ===================================================================== -->
-  <main class="relative z-10 pt-14 sm:pt-16 overflow-x-hidden">
+  <main class="relative z-10 pt-14 sm:pt-16" style="overflow-x: clip;">
 
     <!-- =================================================================== -->
     <!-- 1. OPEN ARCHED SANCTUARY HERO                                       -->
@@ -1515,6 +1517,20 @@
     const canvas = document.getElementById("petals-canvas");
     const ctx = canvas ? canvas.getContext("2d") : null;
     const particles = [];
+    let isActivelyScrolling = false;
+    let scrollIdleTimer = null;
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        isActivelyScrolling = true;
+        clearTimeout(scrollIdleTimer);
+        scrollIdleTimer = setTimeout(() => {
+          isActivelyScrolling = false;
+        }, 140);
+      },
+      { passive: true }
+    );
 
     function resizeCanvas() {
       if (!canvas) return;
@@ -1601,6 +1617,11 @@
 
     function animateParticles() {
       if (!ctx || !canvas) return;
+      // Pause canvas repaints during active finger scroll on mobile for 60fps native momentum
+      if (isActivelyScrolling && particles.length <= 16) {
+        requestAnimationFrame(animateParticles);
+        return;
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       for (let i = particles.length - 1; i >= 0; i--) {
@@ -1745,7 +1766,8 @@
       setInterval(updateCountdown, 1000);
 
       resizeCanvas();
-      for (let i = 0; i < 16; i++) spawnAmbientPetal(false);
+      const petalCount = window.innerWidth < 640 ? 8 : 16;
+      for (let i = 0; i < petalCount; i++) spawnAmbientPetal(false);
       animateParticles();
 
       const observer = new IntersectionObserver(
